@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+
+const team = [
+  { name: "James Harwell", role: "Founder & Master Roofer", since: "2008", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+  { name: "Carlos Reyes", role: "Lead Crew Foreman", since: "2011", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
+  { name: "Mike Thornton", role: "Insurance Specialist", since: "2015", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+];
+
+const values = [
+  { title: "Honest Assessments", desc: "We'll tell you if your roof only needs a repair. We're not here to sell you a full replacement you don't need — that's not how we've survived 17 years on referrals." },
+  { title: "Licensed & Insured", desc: `Florida License ${site.license}. $2M general liability. Full workers' comp on every crew member — no subcontractors, no exceptions.` },
+  { title: "Spotless Job Sites", desc: "Magnetic nail rollers on every job. We sweep, blow, and walk the entire yard before we leave. Your property stays safe for pets and kids." },
+  { title: "Written Warranties", desc: `${site.warranty} on workmanship, plus manufacturer warranties of 25–50 years on all materials. Everything in writing before we start.` },
+];
+---
+
+<Base
+  title={`About Us | ${site.name}`}
+  description={`${site.name} has been Tampa Bay's most trusted roofing contractor since ${site.founded}. Learn about our team, values, and commitment to quality craftsmanship.`}
+>
+  <!-- Hero -->
+  <div class="relative bg-[#0A2447] pt-28 pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=60" alt="" class="w-full h-full object-cover" aria-hidden="true" />
+    </div>
+    <div class="absolute inset-0 bg-[#0A2447]/80"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Our Story</p>
+      <h1 class="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl text-white uppercase leading-none mb-6">
+        Built on Reputation.<br /><span class="text-[#CC1720]">Not Ads.</span>
+      </h1>
+      <p class="text-blue-100/70 text-lg leading-relaxed max-w-2xl">
+        Since {site.founded}, {site.name} has grown entirely on referrals. We've never run a single paid advertisement. Every job we complete is another homeowner who'll call us for the next one — and send their neighbors our way.
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-white">
+
+    <!-- Stats row -->
+    <div class="border-b border-[#CDD8E8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-0">
+        <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#CDD8E8]">
+          {[
+            { val: `${new Date().getFullYear() - site.founded}+`, label: "Years Operating" },
+            { val: `${site.roofsCompleted.toLocaleString()}+`, label: "Roofs Completed" },
+            { val: `${site.rating}★`, label: "Google Rating" },
+            { val: "100%", label: "Referral-Grown" },
+          ].map((s) => (
+            <div class="text-center py-8 px-4">
+              <div class="font-['Barlow_Condensed'] font-black text-4xl text-[#CC1720] mb-1">{s.val}</div>
+              <div class="text-[#5B7394] text-xs uppercase tracking-wider">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Story section -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">The Million Dollar Story</p>
+            <h2 class="font-['Barlow_Condensed'] font-black text-4xl text-[#0A2447] uppercase mb-6 heading-accent">From One Truck<br />to Dallas's Best.</h2>
+            <div class="space-y-4 text-[#5B7394] leading-relaxed">
+              <p>James Harwell started {site.name} in {site.founded} with a single truck, two crew members, and a simple promise: do the job right or don't do it at all.</p>
+              <p>Seventeen years later, that promise still drives everything we do. We've completed over {site.roofsCompleted.toLocaleString()} roofs across the Tampa Bay area — every one of them by our own licensed, insured crew. We've never subcontracted a job.</p>
+              <p>When you hire Million Dollar Roofing, the same people you spoke with on the phone are the ones who show up at your door. That accountability is what separates us — and why {site.rating}% of our work comes from repeat customers and direct referrals.</p>
+            </div>
+          </div>
+          <div class="relative reveal">
+            <img
+              src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80"
+              alt="Million Dollar Roofing crew at work in Tampa Bay"
+              class="w-full h-[440px] object-cover shadow-xl"
+            />
+            <div class="absolute -bottom-6 -left-6 bg-[#CC1720] p-6 hidden lg:block">
+              <div class="font-['Barlow_Condensed'] font-black text-4xl text-white leading-none">Est.</div>
+              <div class="font-['Barlow_Condensed'] font-black text-4xl text-white leading-none">{site.founded}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="py-20 bg-[#F2F6FC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 reveal">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">How We Operate</p>
+          <h2 class="font-['Barlow_Condensed'] font-black text-4xl text-[#0A2447] uppercase heading-accent inline-block">What Sets Us Apart.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {values.map((v, i) => (
+            <div class="bg-white border border-[#CDD8E8] p-6 hover:border-[#CC1720] hover:shadow-md transition-all duration-300 card-lift reveal" style={`transition-delay:${i*80}ms`}>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-[#CC1720] flex items-center justify-center shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-['Barlow_Condensed'] font-bold text-xl text-[#0A2447] uppercase mb-2">{v.title}</h3>
+                  <p class="text-[#5B7394] text-sm leading-relaxed">{v.desc}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 reveal">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Meet the Team</p>
+          <h2 class="font-['Barlow_Condensed'] font-black text-4xl text-[#0A2447] uppercase heading-accent inline-block">The People Behind<br />Your Roof.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {team.map((member, i) => (
+            <div class="text-center reveal" style={`transition-delay:${i*100}ms`}>
+              <div class="relative inline-block mb-4">
+                <img src={member.img} alt={member.name} class="w-28 h-28 rounded-full object-cover border-4 border-[#CDD8E8] mx-auto" loading="lazy" />
+                <div class="absolute bottom-0 right-0 w-7 h-7 bg-[#CC1720] rounded-full border-2 border-white flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-['Barlow_Condensed'] font-bold text-xl text-[#0A2447] uppercase">{member.name}</h3>
+              <p class="text-[#CC1720] text-sm font-semibold">{member.role}</p>
+              <p class="text-[#5B7394] text-xs mt-1">With us since {member.since}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-[#0A2447]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="font-['Barlow_Condensed'] font-bold text-3xl text-white uppercase mb-2">Ready to See the Difference?</h2>
+          <p class="text-blue-200/70 text-sm">Free inspection. No pressure. Just an honest assessment.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+          <a href="/contact" class="inline-flex items-center justify-center px-8 py-4 bg-[#CC1720] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#E31C26] transition-colors">Get a Free Quote</a>
+          <a href={`tel:${site.phonePlain}`} class="inline-flex items-center justify-center px-8 py-4 border border-white/30 text-white font-bold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors">{site.phone}</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Base>

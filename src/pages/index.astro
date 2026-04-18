@@ -1,0 +1,493 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, faqs } from '../config/site';
+import TrustBar from '../components/TrustBar.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+
+const reviews = [
+  { name: "Marcus T.", rating: 5, text: "Million Dollar replaced our entire roof after Hurricane Idalia. They handled everything with our insurance, finished in one day, and cleaned up perfectly. Absolutely first class.", location: "Tampa, FL" },
+  { name: "Sandra K.", rating: 5, text: "Had three roofers quote the job. Million Dollar wasn't the cheapest, but they were the most professional by far. Six months later, zero issues. Worth every penny.", location: "St. Petersburg, FL" },
+  { name: "David R.", rating: 5, text: "They found a leak two other companies missed. Fixed it in two hours. Honest, fast, and didn't try to upsell me on a replacement I didn't need.", location: "Clearwater, FL" },
+  { name: "Jennifer M.", rating: 5, text: "From inspection to install was only 4 days. The crew was courteous, professional, and respectful of our property. Best contractor experience we've ever had.", location: "Brandon, FL" },
+  { name: "Robert S.", rating: 5, text: "They handled our entire insurance claim from start to finish. The new roof looks incredible and we didn't have to fight the adjuster once. Phenomenal team.", location: "Wesley Chapel, FL" },
+  { name: "Lisa P.", rating: 5, text: "I called at 8am after a major storm. They had a tarp on our roof by noon and started the full replacement the following week. Incredible response time.", location: "Largo, FL" },
+];
+
+const whyUs = [
+  { title: "Licensed & Fully Insured", desc: "License FL-CGC-044821. $2M liability and full workers' comp on every single crew member — no subs, no shortcuts.", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />` },
+  { title: "5-Year Workmanship Warranty", desc: "Every installation is backed by our written 5-year warranty plus manufacturer coverage of 25–50 years on materials.", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.25 9.71 2 12 2c2.291 0 4.545.25 6.75.721v1.515M19.75 4.236c.982.143 1.954.317 2.916.52a6.003 6.003 0 01-5.395 5.492M19.75 4.236V4.5a6.97 6.97 0 01-2.48 5.228" />` },
+  { title: "Insurance Claim Experts", desc: "We handle the adjuster, the paperwork, and the documentation. You don't fight your insurance company — we do it for you.", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />` },
+  { title: "Clean Job Sites — Guaranteed", desc: "Magnetic nail rollers on every job. We sweep, blow, and walk the yard before we leave. Your property stays safe for pets and kids.", icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />` },
+];
+
+const certifications = [
+  "GAF Certified Contractor",
+  "Owens Corning Preferred",
+  "CertainTeed Select ShingleMaster",
+  "BBB A+ Rated",
+  "HAAG Certified Inspector",
+  "FL Licensed & Bonded",
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${site.url}/#website`, "url": site.url, "name": site.name },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${site.url}/#business`,
+      "name": site.name,
+      "description": site.description,
+      "url": site.url,
+      "telephone": site.phone,
+      "email": site.email,
+      "foundingDate": String(site.founded),
+      "address": { "@type": "PostalAddress", "streetAddress": site.address.street, "addressLocality": site.address.city, "addressRegion": site.address.state, "postalCode": site.address.zip, "addressCountry": "US" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": site.rating, "reviewCount": site.reviewCount },
+      "areaServed": site.serviceArea.map((city) => ({ "@type": "City", "name": city })),
+    },
+    { "@type": "FAQPage", "mainEntity": faqs.map((faq) => ({ "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } })) },
+  ],
+};
+---
+
+<Base title={site.name} description={site.description} schema={schema}>
+
+  <!-- ══════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden" aria-labelledby="hero-heading">
+
+    <!-- Background photo -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1920&q=80"
+        alt="Beautiful Florida home with new roof"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <!-- Gradient overlay: navy-heavy left, lighter right -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0A2447]/92 via-[#0A2447]/75 to-[#0A2447]/30"></div>
+      <!-- Bottom fade -->
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full">
+      <div class="max-w-2xl">
+
+        <!-- Eyebrow badge -->
+        <div class="inline-flex items-center gap-2 bg-[#CC1720] text-white text-xs font-bold px-4 py-2 uppercase tracking-widest mb-8 anim-fadeInUp">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+          </span>
+          Tampa Bay's #1 Roofing Contractor
+        </div>
+
+        <!-- Headline -->
+        <h1
+          id="hero-heading"
+          class="font-['Barlow_Condensed'] font-black text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none uppercase text-white mb-6"
+        >
+          <span class="block anim-fadeInUp delay-100">Million Dollar</span>
+          <span class="block anim-fadeInUp delay-200 text-[#CC1720]">Results.</span>
+          <span class="block anim-fadeInUp delay-300">Honest Prices.</span>
+        </h1>
+
+        <!-- Sub -->
+        <p class="text-blue-100/80 text-lg leading-relaxed mb-10 max-w-lg anim-fadeInUp delay-400">
+          Licensed, insured, and trusted by <strong class="text-white">{site.roofsCompleted.toLocaleString()}+ homeowners</strong> across Tampa Bay since {site.founded}. We show up, do the job right, and stand behind every shingle.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-12 anim-fadeInUp delay-500">
+          <a href="/contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#CC1720] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#E31C26] transition-colors duration-200 shadow-lg shadow-red-900/40">
+            Get a Free Quote
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href={`tel:${site.phonePlain}`} class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-bold text-sm uppercase tracking-wider hover:bg-white/20 transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#CC1720]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            {site.phone}
+          </a>
+        </div>
+
+        <!-- Trust signals row -->
+        <div class="flex flex-wrap gap-5 anim-fadeInUp delay-600">
+          {[
+            `⭐ ${site.rating} Google Rating`,
+            `✓ Licensed & Insured`,
+            `✓ ${site.warranty}`,
+            `⚡ 24hr Storm Response`,
+          ].map((badge) => (
+            <span class="text-blue-100/70 text-xs font-medium">{badge}</span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Floating review badge -->
+      <div class="absolute bottom-32 right-6 lg:right-16 hidden lg:block anim-float">
+        <div class="bg-white rounded-lg shadow-2xl p-4 w-56 border border-[#CDD8E8]">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-[#0A2447] flex items-center justify-center text-white text-xs font-bold">G</div>
+            <div>
+              <p class="text-[#0A1628] text-xs font-bold">Google Reviews</p>
+              <div class="flex gap-0.5">
+                {[1,2,3,4,5].map(() => (
+                  <svg class="w-3 h-3 text-[#CC1720]" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p class="text-[#5B7394] text-xs italic">"{site.rating}/5 from {site.reviewCount} reviews"</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+      <span class="text-white text-xs uppercase tracking-widest">Scroll</span>
+      <div class="w-0.5 h-8 bg-[#CC1720] animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TRUST BAR
+  ══════════════════════════════════════════════════════ -->
+  <TrustBar />
+
+  <!-- ══════════════════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 bg-[#F2F6FC]" aria-labelledby="services-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div class="max-w-xl reveal">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">What We Do</p>
+          <h2 id="services-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-[#0A2447] uppercase leading-tight heading-accent">
+            Every Roofing Need.<br />One Trusted Team.
+          </h2>
+        </div>
+        <a href="/services/roof-replacement" class="reveal shrink-0 text-[#CC1720] text-sm font-semibold flex items-center gap-2 hover:gap-3 transition-all duration-200">
+          All Services
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {services.map((s, i) => (
+          <div class="reveal" style={`transition-delay:${i*60}ms`}>
+            <ServiceCard {...s} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       BEFORE / AFTER
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="ba-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Real Results</p>
+          <h2 id="ba-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-[#0A2447] uppercase leading-tight mb-6 heading-accent">
+            See the<br />Difference.
+          </h2>
+          <p class="text-[#5B7394] leading-relaxed mb-8">
+            Every roof we replace gets the same attention to detail — from proper underlayment and ice-and-water shield to clean ridge caps and sealed flashing. The transformation speaks for itself.
+          </p>
+          <div class="flex flex-col gap-3 mb-8">
+            {["Full material tear-off before installation", "Premium 50-year architectural shingles", "Code-compliant ventilation upgrade", "Written 5-year workmanship warranty"].map((point) => (
+              <div class="flex items-center gap-3 text-sm text-[#0A1628]">
+                <div class="w-5 h-5 rounded-full bg-[#CC1720] flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-white" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                {point}
+              </div>
+            ))}
+          </div>
+          <a href="/gallery" class="inline-flex items-center gap-2 px-8 py-3.5 bg-[#0A2447] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#1455A4] transition-colors duration-200">
+            View Full Gallery
+          </a>
+        </div>
+        <div class="reveal">
+          <BeforeAfter caption="Tampa, FL — Complete Roof Replacement" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       WHY CHOOSE US (image + points)
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 section-navy clip-diagonal-bottom" aria-labelledby="why-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Image col -->
+        <div class="relative reveal order-2 lg:order-1">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+            alt="Beautiful Florida home after Million Dollar Roofing installation"
+            class="w-full h-[480px] object-cover shadow-2xl"
+          />
+          <!-- Floating badge -->
+          <div class="absolute -bottom-6 -right-6 bg-[#CC1720] text-white p-6 shadow-xl hidden lg:block">
+            <div class="font-['Barlow_Condensed'] font-black text-4xl leading-none">{new Date().getFullYear() - site.founded}+</div>
+            <div class="text-xs font-semibold uppercase tracking-wider mt-1 opacity-90">Years of Excellence</div>
+          </div>
+        </div>
+
+        <!-- Text col -->
+        <div class="order-1 lg:order-2">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3 reveal">Why Million Dollar Roofing</p>
+          <h2 id="why-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-white uppercase leading-tight mb-8 reveal">
+            We Earned Our<br /><span class="text-[#CC1720]">Reputation.</span>
+          </h2>
+          <div class="flex flex-col gap-5">
+            {whyUs.map((item, i) => (
+              <div class="flex items-start gap-4 reveal" style={`transition-delay:${i*80}ms`}>
+                <div class="w-10 h-10 rounded bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#CC1720]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" set:html={item.icon} />
+                </div>
+                <div>
+                  <h3 class="text-white font-bold text-sm mb-1">{item.title}</h3>
+                  <p class="text-blue-200/70 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="mt-10 reveal">
+            <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 bg-[#CC1720] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#E31C26] transition-colors duration-200">
+              Schedule Free Inspection
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PROCESS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="process-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-16 reveal">
+        <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">How It Works</p>
+        <h2 id="process-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-[#0A2447] uppercase leading-tight heading-accent inline-block">
+          Simple. Transparent.<br />No Surprises.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 relative">
+        <!-- Connecting line (desktop) -->
+        <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-[#CDD8E8] z-0"></div>
+
+        {[
+          { num: "01", title: "Free Inspection", desc: "We climb the roof and document every issue with photos. No pressure, no obligation — just an honest assessment delivered the same day.", img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" },
+          { num: "02", title: "Detailed Quote", desc: "You receive a written, line-item estimate with material specs, timeline, and warranty terms. No vague pricing, no hidden fees — ever.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" },
+          { num: "03", title: "Professional Install", desc: "Our licensed crew handles everything. You come home to a finished roof, a clean yard, and a signed warranty certificate in hand.", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" },
+        ].map((step, i) => (
+          <div class="flex flex-col items-center text-center px-6 reveal" style={`transition-delay:${i*100}ms`}>
+            <div class="relative mb-6 z-10">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#CDD8E8] mx-auto">
+                <img src={step.img} alt={step.title} class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-[#CC1720] text-white font-['Barlow_Condensed'] font-black text-sm flex items-center justify-center border-2 border-white">
+                {step.num.slice(1)}
+              </div>
+            </div>
+            <h3 class="font-['Barlow_Condensed'] font-bold text-xl text-[#0A2447] uppercase mb-3">{step.title}</h3>
+            <p class="text-[#5B7394] text-sm leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       STATS COUNTER
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 bg-[#CC1720] clip-diagonal-bottom" aria-label="Company statistics">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+        {[
+          { target: new Date().getFullYear() - site.founded, suffix: "+", label: "Years in Business" },
+          { target: site.roofsCompleted, suffix: "+", label: "Roofs Completed" },
+          { target: site.reviewCount, suffix: "+", label: "5-Star Reviews" },
+          { target: 24, suffix: "hr", label: "Storm Response" },
+        ].map((stat, i) => (
+          <div class="reveal" style={`transition-delay:${i*80}ms`}>
+            <div class="font-['Barlow_Condensed'] font-black text-5xl lg:text-6xl mb-2 counter" data-target={stat.target} data-suffix={stat.suffix}>
+              0{stat.suffix}
+            </div>
+            <div class="text-white/70 text-xs uppercase tracking-wider">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       REVIEWS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 bg-[#F2F6FC] clip-diagonal-top" aria-labelledby="reviews-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">What Our Customers Say</p>
+        <h2 id="reviews-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-[#0A2447] uppercase leading-tight heading-accent inline-block">
+          {site.rating}★ Average.<br />{site.reviewCount} Real Reviews.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {reviews.map((r, i) => (
+          <div class="reveal" style={`transition-delay:${i*70}ms`}>
+            <ReviewCard {...r} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CERTIFICATIONS BAR
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-10 bg-white border-y border-[#CDD8E8]" aria-label="Certifications and affiliations">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-[#5B7394] text-xs uppercase tracking-widest mb-6">Certified & Accredited</p>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        {certifications.map((cert) => (
+          <div class="flex items-center gap-2 px-4 py-2 bg-[#F2F6FC] border border-[#CDD8E8] text-[#0A2447] text-xs font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#CC1720] shrink-0" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+            {cert}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="faq-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <!-- Text + image -->
+        <div class="reveal">
+          <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Common Questions</p>
+          <h2 id="faq-heading" class="font-['Barlow_Condensed'] font-black text-4xl lg:text-5xl text-[#0A2447] uppercase leading-tight mb-6 heading-accent">
+            Got Questions?<br />We've Got Answers.
+          </h2>
+          <p class="text-[#5B7394] leading-relaxed mb-8">
+            From insurance claims to material choices, our team is happy to walk you through everything. Here are the questions we hear most often.
+          </p>
+          <img
+            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            alt="Million Dollar Roofing completed project in Tampa Bay"
+            class="w-full h-52 object-cover border border-[#CDD8E8] shadow-md"
+            loading="lazy"
+          />
+        </div>
+        <!-- FAQ -->
+        <div class="reveal">
+          <FAQAccordion faqs={faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SERVICE AREA
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-16 bg-[#F2F6FC] border-y border-[#CDD8E8]" aria-labelledby="area-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Where We Work</p>
+      <h2 id="area-heading" class="font-['Barlow_Condensed'] font-black text-3xl lg:text-4xl text-[#0A2447] uppercase mb-8 reveal">
+        Proudly Serving the Tampa Bay Area
+      </h2>
+      <div class="flex flex-wrap justify-center gap-3 reveal">
+        {site.serviceArea.map((city) => (
+          <div class="px-5 py-2.5 bg-white border border-[#CDD8E8] text-[#0A2447] text-sm font-semibold hover:border-[#CC1720] hover:text-[#CC1720] transition-colors cursor-default shadow-sm">
+            {city}, FL
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden" aria-labelledby="cta-heading">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1920&q=80"
+        alt="Beautiful Florida neighborhood home"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-[#0A2447]/90"></div>
+    </div>
+    <div class="relative py-24 lg:py-32 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-4">Ready to Get Started?</p>
+      <h2 id="cta-heading" class="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl text-white uppercase leading-none mb-6">
+        Your Roof.<br />
+        <span class="text-[#CC1720]">Our Reputation.</span>
+      </h2>
+      <p class="text-blue-100/70 max-w-md mx-auto mb-10 leading-relaxed">
+        Get a free, no-obligation inspection and estimate. No pressure, no pushy sales tactics — just an honest assessment and a fair price.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="inline-flex items-center justify-center gap-2 px-10 py-4 bg-[#CC1720] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#E31C26] transition-colors duration-200 shadow-lg">
+          Schedule Free Inspection
+        </a>
+        <a href={`tel:${site.phonePlain}`} class="inline-flex items-center justify-center gap-2 px-10 py-4 bg-white/10 border border-white/30 text-white font-bold text-sm uppercase tracking-wider hover:bg-white/20 transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#CC1720]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          {site.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<script>
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target as HTMLElement;
+      const target = parseInt(el.dataset.target ?? '0');
+      const suffix = el.dataset.suffix ?? '';
+      const step = target / (1200 / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current).toLocaleString() + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 16);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach((c) => obs.observe(c));
+</script>

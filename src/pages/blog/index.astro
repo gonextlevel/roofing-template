@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Base
+  title={`Roofing Blog | ${site.name}`}
+  description={`Roofing tips, maintenance guides, and storm season advice from ${site.name} — Tampa Bay's trusted roofing experts.`}
+>
+  <!-- Header -->
+  <div class="bg-[#0A2447] pt-28 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Expert Advice</p>
+      <h1 class="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl text-white uppercase leading-none mb-4">
+        The Roofing<br /><span class="text-[#CC1720]">Resource.</span>
+      </h1>
+      <p class="text-blue-200/70 max-w-xl">Tips, guides, and local insights from Tampa Bay's most trusted roofing crew.</p>
+    </div>
+  </div>
+
+  <div class="bg-[#F2F6FC] min-h-screen py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      {posts.length === 0 ? (
+        <div class="bg-white border border-[#CDD8E8] p-12 text-center">
+          <p class="text-[#5B7394]">Blog posts coming soon. Check back for roofing tips and local news.</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((post) => (
+            <a
+              href={`/blog/${post.id}`}
+              class="group bg-white border border-[#CDD8E8] p-6 hover:border-[#CC1720] hover:shadow-md transition-all duration-300 block card-lift"
+            >
+              <p class="text-[#CC1720] text-xs font-bold uppercase tracking-wider mb-3">
+                {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </p>
+              <h2 class="font-['Barlow_Condensed'] font-bold text-xl text-[#0A2447] uppercase mb-3 group-hover:text-[#CC1720] transition-colors">
+                {post.data.title}
+              </h2>
+              <p class="text-[#5B7394] text-sm leading-relaxed line-clamp-3">{post.data.description}</p>
+              <div class="mt-4 text-[#CC1720] text-sm font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                Read more →
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+
+    </div>
+  </div>
+</Base>

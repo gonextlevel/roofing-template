@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title={`Thank You | ${site.name}`} description="We received your request and will be in touch within 2 business hours.">
+  <div class="min-h-screen flex items-center justify-center pt-20 bg-[#F2F6FC]">
+    <div class="max-w-lg mx-auto px-4 text-center">
+      <div class="w-20 h-20 bg-[#CC1720] flex items-center justify-center mx-auto mb-8 shadow-xl shadow-red-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Request Received</p>
+      <h1 class="font-['Barlow_Condensed'] font-black text-5xl text-[#0A2447] uppercase mb-4">We'll Be in<br />Touch Soon.</h1>
+      <p class="text-[#5B7394] mb-10">Expect a call or email within 2 business hours. For urgent storm damage, call us directly at <a href={`tel:${site.phonePlain}`} class="text-[#CC1720] font-semibold">{site.phone}</a>.</p>
+      <a href="/" class="inline-flex items-center gap-2 px-8 py-4 bg-[#0A2447] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#1455A4] transition-colors">
+        Back to Home
+      </a>
+    </div>
+  </div>
+</Base>

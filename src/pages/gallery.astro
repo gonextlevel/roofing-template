@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+
+const projects = [
+  { title: "Full Replacement", location: "Tampa, FL", type: "Architectural Shingles", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" },
+  { title: "Hurricane Damage Repair", location: "St. Petersburg, FL", type: "Emergency Repair", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
+  { title: "New Construction", location: "Wesley Chapel, FL", type: "50-Year Shingles", img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" },
+  { title: "Metal Roof Install", location: "Clearwater, FL", type: "Standing Seam Metal", img: "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80" },
+  { title: "Full Replacement", location: "Brandon, FL", type: "CertainTeed Select", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" },
+  { title: "Gutter System", location: "Tampa, FL", type: "Seamless Gutters + Guards", img: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" },
+  { title: "Storm Damage Replace", location: "Largo, FL", type: "GAF Timberline HDZ", img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" },
+  { title: "Commercial TPO", location: "Tampa, FL", type: "TPO Flat Roof", img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" },
+  { title: "Luxury Estate", location: "Wesley Chapel, FL", type: "Owens Corning Duration", img: "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80" },
+];
+---
+
+<Base
+  title={`Project Gallery | ${site.name}`}
+  description={`Browse ${site.roofsCompleted}+ completed roofing projects by ${site.name}. Roof replacements, repairs, hurricane damage, gutters, and commercial work across Tampa Bay.`}
+>
+  <!-- Page header -->
+  <div class="bg-[#0A2447] pt-28 pb-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" stroke-width="0.5"/>
+        </pattern>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-[#CC1720] text-xs font-bold uppercase tracking-[0.2em] mb-3">Our Portfolio</p>
+      <h1 class="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl text-white uppercase leading-none mb-4">
+        {site.roofsCompleted.toLocaleString()}+ Roofs.<br />
+        <span class="text-[#CC1720]">Zero Compromises.</span>
+      </h1>
+      <p class="text-blue-200/70 max-w-xl">From hail repairs to full luxury replacements, every project in our gallery was completed by our own licensed crew — never subcontracted.</p>
+    </div>
+  </div>
+
+  <div class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {projects.map((p, i) => (
+          <div class="group relative overflow-hidden bg-white border border-[#CDD8E8] shadow-sm hover:shadow-xl transition-all duration-400 card-lift reveal" style={`transition-delay:${i*50}ms`}>
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={p.img}
+                alt={`${p.title} — ${p.location}`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <!-- Hover overlay -->
+            <div class="absolute inset-0 bg-[#0A2447]/0 group-hover:bg-[#0A2447]/80 transition-all duration-400 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <div class="text-center px-6">
+                <p class="text-[#CC1720] text-xs font-bold uppercase tracking-wider mb-2">{p.type}</p>
+                <p class="text-white font-['Barlow_Condensed'] font-bold text-xl uppercase">{p.title}</p>
+                <p class="text-blue-200/70 text-sm mt-1">{p.location}</p>
+              </div>
+            </div>
+            <!-- Caption -->
+            <div class="p-4 border-t border-[#CDD8E8]">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[#0A2447] text-sm font-bold">{p.title}</p>
+                  <p class="text-[#5B7394] text-xs">{p.location}</p>
+                </div>
+                <span class="text-xs bg-[#F2F6FC] border border-[#CDD8E8] text-[#0A2447] px-2 py-1">{p.type}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-16 text-center reveal">
+        <p class="text-[#5B7394] mb-6">Like what you see? Let's add your home to our gallery.</p>
+        <a href="/contact" class="inline-flex items-center gap-2 px-10 py-4 bg-[#CC1720] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#E31C26] transition-colors duration-200 shadow-md">
+          Get a Free Quote
+        </a>
+      </div>
+
+    </div>
+  </div>
+</Base>
